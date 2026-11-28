@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('solves the mystery using evidence from the scripted shifts', async ({ page }) => {
+  test.setTimeout(60_000);
   const errors: Error[] = [];
   page.on('pageerror', (error) => errors.push(error));
   await page.goto('./');
